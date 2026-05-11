@@ -1,0 +1,383 @@
+# اختبار تحديد مستوى اللغة الإنجليزية - 30 سؤال
+
+```html
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>اختبار تحديد مستوى اللغة الإنجليزية</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+    direction:rtl;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.description{
+    text-align:center;
+    margin-bottom:30px;
+    color:#666;
+    font-size:18px;
+}
+
+.question{
+    background:#fafafa;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    border:1px solid #eee;
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#222;
+}
+
+label{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    background:white;
+    border-radius:10px;
+    cursor:pointer;
+    border:1px solid #ddd;
+}
+
+label:hover{
+    background:#f0f0f0;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#4CAF50;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#43a047;
+}
+
+#result{
+    margin-top:30px;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    color:#222;
+    line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>اختبار تحديد مستوى اللغة الإنجليزية</h1>
+
+<div class="description">
+أجب عن 30 سؤالًا واكتشف مستواك الحقيقي في اللغة الإنجليزية 👇
+</div>
+
+<form id="quizForm">
+<div id="questions"></div>
+
+<button type="button" onclick="checkAnswers()">
+إظهار النتيجة
+</button>
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. اختر الجملة الصحيحة:",
+options:["I am student","I am a student","I student"],
+answer:"I am a student"
+},
+
+{
+q:"2. معنى كلمة 'Book' هو:",
+options:["قلم","كتاب","مدرسة"],
+answer:"كتاب"
+},
+
+{
+q:"3. اختر الفعل الصحيح:",
+options:["She go to school","She goes to school","She going to school"],
+answer:"She goes to school"
+},
+
+{
+q:"4. معنى كلمة 'Apple' هو:",
+options:["تفاحة","موزة","برتقالة"],
+answer:"تفاحة"
+},
+
+{
+q:"5. اختر الإجابة الصحيحة:",
+options:["They is happy","They are happy","They am happy"],
+answer:"They are happy"
+},
+
+{
+q:"6. معنى كلمة 'Car' هو:",
+options:["سيارة","طائرة","دراجة"],
+answer:"سيارة"
+},
+
+{
+q:"7. اختر الجملة الصحيحة:",
+options:["He have a dog","He has a dog","He having a dog"],
+answer:"He has a dog"
+},
+
+{
+q:"8. معنى كلمة 'Water' هو:",
+options:["نار","ماء","هواء"],
+answer:"ماء"
+},
+
+{
+q:"9. اختر السؤال الصحيح:",
+options:["Do you like pizza?","Does you like pizza?","Are you like pizza?"],
+answer:"Do you like pizza?"
+},
+
+{
+q:"10. معنى كلمة 'House' هو:",
+options:["حديقة","غرفة","منزل"],
+answer:"منزل"
+},
+
+{
+q:"11. اختر الجملة الصحيحة:",
+options:["We are playing now","We playing now","We is playing now"],
+answer:"We are playing now"
+},
+
+{
+q:"12. معنى كلمة 'Friend' هو:",
+options:["عدو","صديق","جار"],
+answer:"صديق"
+},
+
+{
+q:"13. اختر الإجابة الصحيحة:",
+options:["I can swim","I can swims","I can swimming"],
+answer:"I can swim"
+},
+
+{
+q:"14. معنى كلمة 'School' هو:",
+options:["مستشفى","مدرسة","جامعة"],
+answer:"مدرسة"
+},
+
+{
+q:"15. اختر الجملة الصحيحة:",
+options:["She is beautiful","She are beautiful","She am beautiful"],
+answer:"She is beautiful"
+},
+
+{
+q:"16. معنى كلمة 'Food' هو:",
+options:["طعام","شراب","ملابس"],
+answer:"طعام"
+},
+
+{
+q:"17. اختر الإجابة الصحيحة:",
+options:["They were tired","They was tired","They tired"],
+answer:"They were tired"
+},
+
+{
+q:"18. معنى كلمة 'Happy' هو:",
+options:["حزين","غاضب","سعيد"],
+answer:"سعيد"
+},
+
+{
+q:"19. اختر الجملة الصحيحة:",
+options:["I visited my friend","I visit my friend yesterday","I visiting my friend"],
+answer:"I visited my friend"
+},
+
+{
+q:"20. معنى كلمة 'Phone' هو:",
+options:["حاسوب","هاتف","تلفاز"],
+answer:"هاتف"
+},
+
+{
+q:"21. اختر الإجابة الصحيحة:",
+options:["He doesn't like tea","He don't like tea","He not like tea"],
+answer:"He doesn't like tea"
+},
+
+{
+q:"22. معنى كلمة 'Chair' هو:",
+options:["كرسي","طاولة","باب"],
+answer:"كرسي"
+},
+
+{
+q:"23. اختر الجملة الصحيحة:",
+options:["There are many students","There is many students","There many students"],
+answer:"There are many students"
+},
+
+{
+q:"24. معنى كلمة 'Sun' هو:",
+options:["قمر","نجمة","شمس"],
+answer:"شمس"
+},
+
+{
+q:"25. اختر الإجابة الصحيحة:",
+options:["I am eating now","I eating now","I are eating now"],
+answer:"I am eating now"
+},
+
+{
+q:"26. معنى كلمة 'Teacher' هو:",
+options:["طبيب","معلم","مهندس"],
+answer:"معلم"
+},
+
+{
+q:"27. اختر الجملة الصحيحة:",
+options:["We went to the park","We goed to the park","We go to the park yesterday"],
+answer:"We went to the park"
+},
+
+{
+q:"28. معنى كلمة 'Window' هو:",
+options:["نافذة","باب","سقف"],
+answer:"نافذة"
+},
+
+{
+q:"29. اختر الإجابة الصحيحة:",
+options:["She can drive","She can drives","She can driving"],
+answer:"She can drive"
+},
+
+{
+q:"30. معنى كلمة 'Beautiful' هو:",
+options:["قبيح","جميل","قصير"],
+answer:"جميل"
+}
+
+];
+
+const questionsContainer = document.getElementById("questions");
+
+questions.forEach((question,index)=>{
+
+const div = document.createElement("div");
+div.classList.add("question");
+
+let html = `<h3>${question.q}</h3>`;
+
+question.options.forEach(option=>{
+
+html += `
+<label>
+<input type="radio" name="q${index}" value="${option}">
+${option}
+</label>
+`;
+
+});
+
+div.innerHTML = html;
+questionsContainer.appendChild(div);
+
+});
+
+function checkAnswers(){
+
+let score = 0;
+
+questions.forEach((question,index)=>{
+
+const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+if(selected && selected.value === question.answer){
+score++;
+}
+
+});
+
+let level = "";
+
+if(score <= 10){
+level = "مستواك مبتدئ جدًا 😅";
+}
+else if(score <= 20){
+level = "مستواك متوسط 👏";
+}
+else{
+level = "مستواك ممتاز جدًا 🔥";
+}
+
+document.getElementById("result").innerHTML = `
+لقد حصلت على ${score} من 30 <br><br>
+${level}
+`;
+
+window.scrollTo({
+top: document.body.scrollHeight,
+behavior: "smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
+## طريقة الاستخدام
+
+1. انسخي الكود كامل.
+2. افتحي ملف جديد باسم:
+
+```html
+index.html
+```
+
+3. الصقي الكود داخله.
+4. ارفعيه على GitHub.
+5. فعّلي GitHub Pages ليصبح موقعًا حقيقيًا.
